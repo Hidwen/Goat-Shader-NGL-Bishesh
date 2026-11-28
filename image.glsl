@@ -1,6 +1,7 @@
 // Shadergator first shader practice
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = fragCoord / iResolution.xy;
+    
     vec2 center = vec2(0.5 + 0.2 * sin(iTime), 0.5);
     vec2 point = (uv - center) * vec2(iResolution.x / iResolution.y, 1.0);
 
@@ -32,13 +33,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 ballColor = mix(paint, vec3(1.0,0.95,0.85), shine * 0.6);
 
     col = mix(col, ballColor, circle);
-    /*
-    vec2 moonSpot = vec2(cos(iTime*2.0), sin(iTime*2.0)) * 0.04;
-    float littleMoon = 1.0 - smoothstep(0.03,0.04, length(point-moonSpot));
-    col = mix(col, vec3(0.08,1.0,0.9), littleMoon);
-
-    col *= 1.0 - 0.35* length(uv - 0.5); 
-    */
+    
     
     fragColor = vec4(col, 1.0);
 
