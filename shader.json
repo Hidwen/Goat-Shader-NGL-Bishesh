@@ -15,7 +15,7 @@
           "channel": 0
         }
       ],
-      "code": "// Shadergator first shader practice\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n    fragColor = vec4(0.2, 0.6, 0.9, 1.0);\n}\n",
+      "code": "// Shadergator first shader practice\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n    vec2 uv = fragCoord / iResolution.xy;\n    vec3 paint = vec3(0.2, 0.6, 0.9);\n    fragColor = vec4(ut, 1.0);\n}\n",
       "name": "Image",
       "description": "",
       "type": "image"
