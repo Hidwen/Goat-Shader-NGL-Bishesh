@@ -7,6 +7,13 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
     vec3 paint = vec3(0.9, 0.6,0.9) + 0.1* sin(iTime + vec3(0.0,2.0,4.0));
 
+    vec3 ballTop = vec3(1.0,0.8,0.4);
+    vec3 ballBottom = vec3(0.95,0.25,0.45);
+    vec3 col = mix(ballBottom, ballTop, uv.y);
+
+    
+
+
     vec3 navy = vec3(0.03,0.02,0.15);
     vec3 violet = vec3(0.25,0.08,0.40);
     vec3 teal = vec3(0.05, 0.35, 0.45);
@@ -24,9 +31,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     ring = smoothstep(0.7,1.0,ring) * exp(-dist * 4.0) *0.3;
     col += vec3(0.3,0.9,1.0)*ring;
 
-    vec3 ballTop = vec3(1.0,0.8,0.4);
-    vec3 ballBottom = vec3(0.95,0.25,0.45);
-    vec3 paint = mix(ballBottom, ballTop, smoothstep(-0.25,0.25,point.y));
+    
 
     paint += 0.05* sin(iTime + vec3(0.0,2.0,4.0));
 
