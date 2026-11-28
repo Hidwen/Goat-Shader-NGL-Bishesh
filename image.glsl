@@ -11,8 +11,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 ballBottom = vec3(0.95,0.25,0.45);
     vec3 col = mix(ballBottom, ballTop, uv.y);
 
-    
-
+    float size = 0.25+ 0.02 * sin(iTime*3.0);
+    float dist = length(point);
+    float circle = 1.0 - s
 
     vec3 navy = vec3(0.03,0.02,0.15);
     vec3 violet = vec3(0.25,0.08,0.40);
