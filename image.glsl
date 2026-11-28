@@ -30,11 +30,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
     float ring = sin(dist * 40.0 - iTime * 4.0);
     ring = smoothstep(0.7,1.0,ring) * exp(-dist * 4.0) *0.3;
-    col += vec3(0.3,0.9,1.0)*ring;
+    col += vec3(0.6,0.5,1.0)*ring;
 
     
 
-    paint += 0.05* sin(iTime + vec3(0.0,2.0,4.0));
+    //paint += 0.05* sin(iTime + vec3(0.0,2.0,4.0));
 
     vec2 lightSpot = point - vec2(-0.07,0.07);
     float shine = exp(-length(lightSpot)*12.0);
