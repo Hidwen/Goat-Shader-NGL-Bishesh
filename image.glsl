@@ -38,11 +38,14 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
     vec2 lightSpot = point - vec2(-0.07,0.07);
     float shine = exp(-length(lightSpot)*12.0);
-    vec3 ballColor = mix(paint, vec3(1.0,0.95,0.85), shine * 0.6);
+    vec3 ballColor = mix(paint, vec3(1.0), shine * 0.6);
 
     col = mix(col, ballColor, circle);
     
-    
+    vec2 moonSpot = vec2(cos(iTime * 2.0), sin(iTime * 2.0))*0.04;
+    float littleMoon = 1.0 - smoothstep()
+
+
     fragColor = vec4(col, 1.0);
 
     
