@@ -2,8 +2,8 @@
   "ver": "0.1",
   "info": {
     "id": "",
-    "name": "Goat Shader NGL",
-    "description": "",
+    "name": "Goat Shader NGL - Bishesh",
+    "description": "This shader shows a color changing ball with rings popping out from it. TBH I tried to make these rings like spinning bey blade but failed lmao.  So yah, its a orb looking ball generating lines with damn good movement and fire background.",
     "tags": []
   },
   "renderpass": [
