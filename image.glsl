@@ -18,7 +18,10 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float glow = exp(-dist*5.0)*0.5;
     col += vec3(1.0,0.45,0.35)*glow;
 
-    float ring = sin(dist * 40.0)
+    float ring = sin(dist * 40.0 - iTime * 4.0);
+    ring = smoothstep(0.7,1.0,ring) * exp(-dist * 4.0) *0.3;
+    col += vec3(0.3,0.9,1.0)*ring;
+    
 
 
     fragColor = vec4(paint * circle, 1.0);
