@@ -3,7 +3,6 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = fragCoord / iResolution.xy;
     vec2 center = vec2(0.5 + 0.2 * sin(iTime), 0.5);
     vec2 point = (uv - center) * vec2(iResolution.x / iResolution.y, 1.0);
-    vec3 paint = vec3(0.9, 0.6, 0.9);
 
     vec3 navy = vec3(0.03,0.02,0.15);
     vec3 violet = vec3(0.25,0.08,0.40);
@@ -21,7 +20,10 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float ring = sin(dist * 40.0 - iTime * 4.0);
     ring = smoothstep(0.7,1.0,ring) * exp(-dist * 4.0) *0.3;
     col += vec3(0.3,0.9,1.0)*ring;
-    
+
+    vec3 ballTop = vec3(1.0,0.8,0.4);
+    vec3 ballBottom = vec3(0.95,0.25,0.45);
+    vec3 paint = mix(ballBottom, ballTop, smoothstep(-0.25,0.25,point.y));
 
 
     fragColor = vec4(paint * circle, 1.0);
