@@ -9,9 +9,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 violet = vec3(0.25,0.08,0.40);
     vec3 teal = vec3(0.05, 0.35, 0.45);
     vec3 col = mix(navy,violet,smoothstep(0.0,0.5,uv.y));
-    col = mix(col,teal,smoothstep())
-    
-    float circle = 1.0 - smoothstep(0.24, 0.25, length(point));
+    col = mix(col,teal,smoothstep(0.5,1.0,uv.y)*0.7);
+
+    float size = 0.25 + 0.02 * sin(iTime*3.0);
+    float dist = length(point);
+    float circle = 1.0 - smoothstep(size -0.01);
     fragColor = vec4(paint * circle, 1.0);
 
     
