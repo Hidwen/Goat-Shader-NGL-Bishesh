@@ -25,7 +25,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 ballBottom = vec3(0.95,0.25,0.45);
     vec3 paint = mix(ballBottom, ballTop, smoothstep(-0.25,0.25,point.y));
 
+    paint += 0.05* sin(iTime + vec3(0.0,2.0,4.0);
 
+    
     fragColor = vec4(paint * circle, 1.0);
 
     
